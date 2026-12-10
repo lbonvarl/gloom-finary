@@ -64,54 +64,52 @@
     </section>
     <section class="section setup" id="install">
       <div class="wrap setup-grid">
-        <div class="section-heading"><h2>Run your first sync</h2><p>Gloom 0.20.20 or newer is recommended. The connector uses Python 3.10+ and a local finary_uapi session.</p><a class="version" href="https://github.com/lbonvarl/gloom-finary/releases/tag/v1.0.6">Version v1.0.6</a></div>
+        <div class="section-heading"><h2>Run your first sync</h2><p>Gloom 0.20.20 or newer is recommended. The connector uses Python 3.10+ and a local finary_uapi session.</p><a class="version" href="https://github.com/lbonvarl/gloom-finary/releases/tag/v1.0.7">Version v1.0.7</a></div>
         <ol class="steps">
           <li><div><h3><a href="https://gloom.sh/i/68nhycej" rel="sponsored" data-umami-event="gloom_affiliate_click">Download Gloom</a></h3><p>Open the desktop app or use the terminal. Gloom Pro is optional for imports. <small>· Affiliate link</small></p></div></li>
           <li><div><h3>Install the connector</h3><p>Run this command in your terminal, then restart Gloom.</p>
             <div class="command"><pre><code id="install-command">gloom install lbonvarl/gloom-finary</code></pre><button type="button" data-copy="install-command" data-copied="Copied" data-failed="Select the command to copy it.">Copy</button></div>
-            <a class="text-link" href="https://github.com/lbonvarl/gloom-finary/releases/download/v1.0.6/gloomberb-finary-v1.0.6.zip">Download the ZIP</a>
+            <a class="text-link" href="https://github.com/lbonvarl/gloom-finary/releases/download/v1.0.7/gloomberb-finary-v1.0.7.zip">Download the ZIP</a>
             <details><summary>Install the ZIP manually</summary><p>Extract the gloomberb-finary folder into your Gloom plugins directory, then restart the app. The gloom plugins command shows the location on your system.</p></details>
           </div></li>
           <li id="finary-uapi"><div>
             <h3>Install finary_uapi and sign in to Finary</h3>
-            <p>In your terminal, create a local session folder and install <a class="text-link" href="https://pypi.org/project/finary-uapi/">finary_uapi from PyPI</a>. If you already have an active session, go to the next step with the Python executable and folder you used for that session.</p>
+            <p>Paste these commands in your terminal. They create a private folder, install <a class="text-link" href="https://github.com/lbonvarl/finary_uapi/releases/tag/v0.4.0">finary_uapi 0.4.0</a> in it, then sign in. <code>signin</code> asks for your Finary email, password and, if enabled, two-factor code. It saves only the session files, readable by you alone.</p>
             <p><strong>macOS or Linux</strong></p>
-            <pre class="snippet"><code>install -d -m 700 "$HOME/.config/finary_uapi"
+            <div class="command"><pre><code id="setup-unix">install -d -m 700 "$HOME/.config/finary_uapi"
 cd "$HOME/.config/finary_uapi"
 umask 077
 python3 -m venv .venv
-.venv/bin/python -m pip install finary_uapi</code></pre>
-            <p>In that folder, create <code>credentials.json</code> from the <a class="text-link" href="https://github.com/lasconic/finary_uapi/blob/main/credentials.json.tpl">configuration template</a>. Add your Finary email and password to that local file, then sign in from the same folder.</p>
-            <pre class="snippet"><code>.venv/bin/python -m finary_uapi signin</code></pre>
-            <p>See the <a class="text-link" href="https://github.com/lasconic/finary_uapi#quick-start">finary_uapi quick start</a> for sign-in details. Keep the credentials file and session files in your private folder.</p>
+.venv/bin/python -m pip install "https://github.com/lbonvarl/finary_uapi/releases/download/v0.4.0/finary_uapi-0.4.0-py3-none-any.whl"
+.venv/bin/python -m finary_uapi signin</code></pre><button type="button" data-copy="setup-unix" data-copied="Copied" data-failed="Select the commands to copy them.">Copy</button></div>
             <details>
               <summary>Commands for Windows (PowerShell)</summary>
-              <pre class="snippet"><code>$session = Join-Path $env:LOCALAPPDATA "finary_uapi"
-New-Item -ItemType Directory -Force -Path $session
+              <div class="command"><pre><code id="setup-windows">$session = Join-Path $HOME ".config\finary_uapi"
+New-Item -ItemType Directory -Force -Path $session | Out-Null
 Set-Location $session
 py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install finary_uapi</code></pre>
-              <p>Create <code>credentials.json</code> in that folder as described above, then sign in.</p>
-              <pre class="snippet"><code>.\.venv\Scripts\python.exe -m finary_uapi signin</code></pre>
+.\.venv\Scripts\python.exe -m pip install "https://github.com/lbonvarl/finary_uapi/releases/download/v0.4.0/finary_uapi-0.4.0-py3-none-any.whl"
+.\.venv\Scripts\python.exe -m finary_uapi signin</code></pre><button type="button" data-copy="setup-windows" data-copied="Copied" data-failed="Select the commands to copy them.">Copy</button></div>
             </details>
+            <p>Already signed in with finary_uapi? Skip this step and enter that folder and Python in the profile.</p>
           </div></li>
           <li><div>
-            <h3>Set up the Finary profile and sync</h3>
-            <p>In Gloom, add a Finary profile from the <strong>Brokers</strong> panel (<kbd>BR</kbd>).</p>
-            <p>For <strong>Python executable</strong>, enter the absolute path to the Python executable you used to sign in (<code>.venv/bin/python</code> on macOS or Linux, <code>.venv\Scripts\python.exe</code> on Windows). For <strong>finary_uapi data directory</strong>, enter the absolute path to the folder where you ran <code>signin</code>.</p>
-            <p>Save the profile, then select <strong>Sync</strong>.</p>
+            <h3>Add the Finary profile and sync</h3>
+            <p>In Gloom, add a Finary profile from the <strong>Brokers</strong> panel (<kbd>BR</kbd>), save it, then select <strong>Sync</strong>.</p>
+            <p>The default settings find the folder above and its Python, so no path is needed.</p>
+            <details><summary>Signed in from another folder?</summary><p>Set <strong>finary_uapi data directory</strong> to that folder and <strong>Python executable</strong> to the absolute path of the Python you used to sign in.</p></details>
           </div></li>
         </ol>
       </div>
     </section>
     <section class="section wrap privacy">
       <h2>Your data and your choices</h2>
-      <div><details><summary>Does the connector change anything in my Finary account?</summary><p>Imports are read-only. finary_uapi handles sign-in and session refresh locally.</p></details><details><summary>What does Yahoo Finance receive?</summary><p>When Yahoo Finance lookup is enabled, eligible holdings are searched using their ISIN and display name. Turn off Search Yahoo Finance in the profile to keep symbol resolution local.</p></details><details><summary>Can I keep my portfolio on this device?</summary><p>In Gloom, select Keep on this device for account data if you want to store the imported portfolio locally.</p></details></div>
+      <div><details><summary>Does the connector change anything in my Finary account?</summary><p>Imports are read-only. finary_uapi handles sign-in and session refresh locally.</p></details><details><summary>Is my Finary password stored?</summary><p>No. finary_uapi asks for it when you sign in and saves only the session files in your private folder.</p></details><details><summary>What does Yahoo Finance receive?</summary><p>When Yahoo Finance lookup is enabled, eligible holdings are searched using their ISIN and display name. Turn off Search Yahoo Finance in the profile to keep symbol resolution local.</p></details><details><summary>Can I keep my portfolio on this device?</summary><p>In Gloom, select Keep on this device for account data if you want to store the imported portfolio locally.</p></details></div>
     </section>
   </main>
   <footer><div class="wrap footer-inner"><div>
      <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Finary for Gloom</span></a><p>Independent connector for Finary and Gloom.</p>
-  </div><nav><a href="https://github.com/lbonvarl/gloom-finary">GitHub</a><a href="https://github.com/lbonvarl/gloom-finary/releases/tag/v1.0.6">Version v1.0.6</a></nav></div></footer>
+  </div><nav><a href="https://github.com/lbonvarl/gloom-finary">GitHub</a><a href="https://github.com/lbonvarl/gloom-finary/releases/tag/v1.0.7">Version v1.0.7</a></nav></div></footer>
   <span class="visually-hidden" id="copy-announcement" role="status"></span>
 </body>
 </html>
